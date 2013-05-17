@@ -9,7 +9,7 @@ So that I don't forget to do anything when releasing new versions of rethinkdb-n
 
 * Update version number in AssemblyInfo.cs in rethinkdb-net and rethinkdb-net-test projects.
 * Update version number in rethinkdb-net.nuspec file.
-* Update RELEASE-NOTES.md with important changes since the last tagged version.
+* Update RELEASE-NOTES.md with important changes since the last tagged version. (see: https://raw.github.com/SignalR/SignalR/master/ReleaseNotes.md for good release notes format)
 * Update &lt;releaseNotes> in rethinkdb-net.nuspec. (not clear on how detailed this should be, but at least include which version(s) of rethinkdb DB this release is compatible with).
 * Build, **in release configuration**.
 * In root of repository: NuGet.exe pack
