@@ -1,8 +1,11 @@
 Welcome to the rethinkdb-net wiki!
 
+Not much here that's useful, yet! :-)
 
 
 ### Release Process Notes
+
+So that I don't forget to do anything when releasing new versions of rethinkdb-net:
 
 * Update version number in AssemblyInfo.cs in rethinkdb-net and rethinkdb-net-test projects.
 * Update version number in rethinkdb-net.nuspec file.
