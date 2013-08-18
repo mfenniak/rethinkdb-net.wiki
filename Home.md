@@ -13,6 +13,10 @@ So that I don't forget to do anything when releasing new versions of rethinkdb-n
 * Update &lt;releaseNotes> in rethinkdb-net.nuspec. (not clear on how detailed this should be, but at least include which version(s) of rethinkdb DB this release is compatible with).
 * Build, **in release configuration**.
 * In root of repository: NuGet.exe pack
+* Commit all the file changes for the new version: git commit -a -m "..."
+* git push
 * git tag vX.Y.Z.0
 * git push --tags
+* Update release information on GitHub w/ subset of release notes relevant to the tag (https://github.com/mfenniak/rethinkdb-net/releases)
+* Add .nupkg file to GitHub release.
 * Upload .nupkg file to https://nuget.org/packages/upload
