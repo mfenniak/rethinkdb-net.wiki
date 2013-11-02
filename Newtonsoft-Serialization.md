@@ -87,5 +87,5 @@ If you want **RethinkDb** to generate primary keys for you, you'll need to ensur
 
 ### Newtonsoft DateTime Converters
 
-Ultimately, Newtonsoft `DateTime` converters don't make sense. The reason is, the **RethinkDb** protocol requires dates to be formatted as a specific `$reql_type$` native type. `IsoDateTimeConverter` and `JavaScriptDateTimeConverter` should not be used as they might short-circuit the native `DateTime` conversions.
+Ultimately, Newtonsoft `DateTime` converters don't make sense when using them with **RethinkDb**. The reason has to do with the **RethinkDb** protocol requiring dates to be formatted as a specific `$reql_type$ TIME` type. `IsoDateTimeConverter` and `JavaScriptDateTimeConverter` should not be used as they might short-circuit the native `DateTime` conversions.
 
