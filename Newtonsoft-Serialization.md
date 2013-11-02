@@ -1,5 +1,3 @@
-# Newtonsoft Serialization
-
 RethinkDB C# driver supports serialization via [JSON.NET (Newtonsoft)](http://james.newtonking.com/json) serialization engine.
 
 ## Getting Started
