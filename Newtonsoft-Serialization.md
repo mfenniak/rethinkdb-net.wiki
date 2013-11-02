@@ -72,11 +72,9 @@ If you want **RethinkDb** to generate primary keys for you, you'll need to ensur
     {
         [JsonProperty("id", NullValueHandling = NullValueHandling.Ignore)]
         public string Id { get; set; }
-
-        protected Document()
-        {
-            this.Id = Guid.NewGuid().ToString();
-        }
+        // ID will be populated by RethinkDb
+        // check the "GenratedKeys" from the response after
+        // inserting objects.
     }
 
     public class Person : Document
