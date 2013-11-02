@@ -1,0 +1,95 @@
+# Newtonsoft Serialization
+
+RethinkDB C# driver supports serialization via [JSON.NET (Newtonsoft)](http://james.newtonking.com/json) serialization engine.
+
+## Getting Started
+
+First, you'll want to add a references to:
+
+* `RethinkDb.dll`
+* `RethinkDb.Newtonsoft.dll`
+
+Import the following namespaces:
+
+* `using RethinkDb;`
+* `using RethinkDb.Newtonsoft.Configuration;`
+
+*Caution*: There are two `ConfigurationAssembler`s in the assemblies you've referenced. Be sure you're importing the `ConfigurationAssembler` from `RethinkDb.Newtonsoft.Configuration`.
+
+Use the `ConfigurationAssembler` as you normally would, by getting a `IConnectionFactory` with:
+
+`ConfigurationAssembler.CreateConnectionFactory( "ClusterName" )`
+
+That's it! By default, the Newtonsoft serializer uses `CamelCasePropertyNamesContractResolver` to camel case object properties. See "Document Modeling" section, for why this is important.
+
+## Custom Serialization
+
+Customizing the serlization process can be done by setting up your Json settings **before** creating the connection and by modifying the exposed `JsonSerializerSettings` on the `ConfigurationAssembler`. For example:
+
+```cs
+ConfigurationAssembler.DefaultJsonSerializerSettings
+                      .Converters.Add( new StringEnumConverter() );
+```
+
+*Important*: Be sure the `TimeSpanConverter` in `RethinkDb.Newtonsoft.Converters` is always present in `DefaultJsonSerializerSettings`. Don't worry, it's added by default, but if you make heavy changes be sure it is present as a converter.
+
+
+## Document Modeling
+
+When modeling your objects, there are some important things you need to be particularly aware of.
+
+### Primary Key Generation
+
+There are two ways to generate primary keys for your documents:
+
+#### 1. Client-side primary key generation.
+
+If you plan on generating primary keys yourself (inside your program), you'll want to make sure every document has an **'id'** property. **'id'** ***is case sensitive***. So, it's particularly important to decorate the **"id"** of your root object with correct case sensitivity. For example:
+
+```cs
+    public abstract class Document
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        protected Document()
+        {
+            this.Id = Guid.NewGuid().ToString();
+        }
+    }
+
+    public class Person : Document
+    {
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+    }
+```
+
+#### 2. Server-side primary key generation
+
+If you want **RethinkDb** to generate primary keys for you, you'll need to ensure that you omit the **"id"** property from your object when it's being serialized. You can do this by setting the `NullValueHandling = NullValueHandling.Ignore` on the `JsonProperty`. For example,
+
+```cs
+    public abstract class Document
+    {
+        [JsonProperty("id", NullValueHandling = NullValueHandling.Ignore)]
+        public string Id { get; set; }
+
+        protected Document()
+        {
+            this.Id = Guid.NewGuid().ToString();
+        }
+    }
+
+    public class Person : Document
+    {
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+    }
+```
+
+
+### Newtonsoft DateTime Converters
+
+Ultimately, Newtonsoft `DateTime` converters don't make sense. The reason is, the **RethinkDb** protocol requires dates to be formatted as a specific `$reql_type$` native type. `IsoDateTimeConverter` and `JavaScriptDateTimeConverter` should not be used as they might short-circuit the native `DateTime` conversions.
+
