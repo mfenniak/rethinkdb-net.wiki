@@ -18,7 +18,7 @@ Use the `ConfigurationAssembler` as you normally would, by getting a `IConnectio
 
 `ConfigurationAssembler.CreateConnectionFactory( "ClusterName" )`
 
-That's it! By default, the Newtonsoft serializer uses `CamelCasePropertyNamesContractResolver` to camel case object properties. See "Document Modeling" section, for why this is important.
+That's it! By default, the Newtonsoft serializer uses `CamelCasePropertyNamesContractResolver` to camel case object properties. See [Document Modeling] (https://github.com/mfenniak/rethinkdb-net/wiki/Newtonsoft-Serialization#document-modeling) section, for why this is important.
 
 ## Custom Serialization
 
@@ -88,4 +88,3 @@ If you want **RethinkDb** to generate primary keys for you, you'll need to ensur
 ### Newtonsoft DateTime Converters
 
 Ultimately, Newtonsoft `DateTime` converters don't make sense when using them with **RethinkDb**. The reason has to do with the **RethinkDb** protocol requiring dates to be formatted as a specific `$reql_type$ TIME` type. `IsoDateTimeConverter` and `JavaScriptDateTimeConverter` should not be used as they might short-circuit the native `DateTime` conversions.
-
