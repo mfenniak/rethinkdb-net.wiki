@@ -40,7 +40,7 @@ When modeling your objects, there are some important things you need to be parti
 
 There are two ways to generate primary keys for your documents:
 
-#### 1. Client-side primary key generation.
+#### 1. Client-side primary key generation
 
 If you plan on generating primary keys yourself (inside your program), you'll want to make sure every document has an **'id'** property. **'id'** ***is case sensitive***. So, it's particularly important to decorate the **"id"** of your root object with correct case sensitivity. For example:
 
