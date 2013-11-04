@@ -2,7 +2,7 @@ Welcome to the rethinkdb-net wiki!
 
 ### Pages
 
-* [JSON.NET (Newtonsoft) serialization engine](Newtonsoft-Serialization)
+* [JSON.NET (Newtonsoft) serialization engine](https://github.com/mfenniak/rethinkdb-net/wiki/Newtonsoft-Serialization)
 
 ### Release Process Notes
 
