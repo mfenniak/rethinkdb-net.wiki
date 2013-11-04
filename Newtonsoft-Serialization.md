@@ -16,7 +16,32 @@ Import the following namespaces:
 
 Use the `ConfigurationAssembler` as you normally would, by getting a `IConnectionFactory` with:
 
-`ConfigurationAssembler.CreateConnectionFactory( "ClusterName" )`
+```csharp
+public class Person
+{
+    [JsonProperty("id", NullValueHandling = NullValueHandling.Ignore)]
+    public Guid Id {get;set;}
+    public string Name {get;set};
+}
+
+public static class MainClass
+{
+    public static void Main(string[] args)
+    {
+        var connFactory =  RethinkDb.Newtonsoft
+                               .Configuration.ConfigurationAssembler
+                               .CreateConnectionFactory("ClusterName");
+
+        var conn = connFactory.Get();
+
+        IDatabaseQuery db = Query.Db("test");
+        ITableQuery<Person> table = Db.Table<Person>("people");
+
+        // Insert a new record
+        conn.Run(table.Insert(new Person() { Name = "Jack Black" }));
+    }
+}
+```
 
 That's it! By default, the Newtonsoft serializer uses `CamelCasePropertyNamesContractResolver` to camel case object properties. See [Document Modeling] (https://github.com/mfenniak/rethinkdb-net/wiki/Newtonsoft-Serialization#document-modeling) section, for why this is important.
 
@@ -25,8 +50,9 @@ That's it! By default, the Newtonsoft serializer uses `CamelCasePropertyNamesCon
 Customizing the serlization process can be done by setting up your Json settings **before** creating the connection and by modifying the exposed `JsonSerializerSettings` on the `ConfigurationAssembler`. For example:
 
 ```cs
-ConfigurationAssembler.DefaultJsonSerializerSettings
-                      .Converters.Add( new StringEnumConverter() );
+    RethinkDb.Newtonsoft.Configuration
+           .ConfigurationAssembler.DefaultJsonSerializerSettings
+           .Converters.Add( new StringEnumConverter() );
 ```
 
 *Important*: Be sure the `TimeSpanConverter` in `RethinkDb.Newtonsoft.Converters` is always present in `DefaultJsonSerializerSettings`. Don't worry, it's added by default, but if you make heavy changes be sure it is present as a converter.
