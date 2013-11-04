@@ -2,10 +2,10 @@ RethinkDB C# driver supports serialization via [JSON.NET (Newtonsoft)](http://ja
 
 ## Getting Started
 
-First, you'll want to add a references to:
+First, download the necessary references from NuGet here:
 
-* `RethinkDb.dll`
-* `RethinkDb.Newtonsoft.dll`
+* [`RethinkDb.dll`](https://www.nuget.org/packages/rethinkdb-net/)
+* [`RethinkDb.Newtonsoft.dll`](https://www.nuget.org/packages/rethinkdb-net-newtonsoft/)
 
 Import the following namespaces:
 
