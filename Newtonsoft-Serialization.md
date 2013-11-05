@@ -110,6 +110,8 @@ If you want **RethinkDb** to generate primary keys for you, you'll need to ensur
     }
 ```
 
+*Note:* The property name of the primary key field can be changed. But you'll need to specify the primary key property name when you create your table. See [tableCreate](http://www.rethinkdb.com/api/javascript/table_create/) for more information.
+
 
 ### Newtonsoft DateTime Converters
 
