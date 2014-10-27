@@ -8,6 +8,17 @@ Welcome to the rethinkdb-net wiki!
 
 So that I don't forget to do anything when releasing new versions of rethinkdb-net:
 
+#### Automated Release Process
+
+* Run make-release.sh with new version number.
+* Update release information on GitHub w/ subset of release notes relevant to the tag (https://github.com/mfenniak/rethinkdb-net/releases)
+* Add .nupkg files to GitHub release.
+* Upload .nupkg files to https://nuget.org/packages/upload
+
+#### Manual Release Process
+
+(in case the automated release process doesn't work, this is a list of steps that should be invoked)
+
 * Update version number in AssemblyInfo.cs in:
   * rethinkdb-net
   * rethinkdb-net-test
@@ -26,8 +37,11 @@ So that I don't forget to do anything when releasing new versions of rethinkdb-n
   * mono ~/bin/NuGet.exe pack rethinkdb-net-newtonsoft.nuspec
 * Commit all the file changes for the new version: git commit -a -m "..."
 * git push
-* git tag vX.Y.Z.0
+* git tag -a -m "X.Y.Z.0" vX.Y.Z.0
 * git push --tags
+* git branch -d latest-release
+* git branch latest-release v${NEW_VERSION}
+* git push -f origin latest-release
 * Update release information on GitHub w/ subset of release notes relevant to the tag (https://github.com/mfenniak/rethinkdb-net/releases)
 * Add .nupkg files to GitHub release.
 * Upload .nupkg files to https://nuget.org/packages/upload
