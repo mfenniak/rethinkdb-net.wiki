@@ -20,7 +20,7 @@ So that I don't forget to do anything when releasing new versions of rethinkdb-n
   * UNIX line endings in every source file for consistency.
   * Make code look like the rest of the code looks.
 
-* If you wish to retain copyright on the code you contribute, but license it to the project and project users under the terms of the LICENSE, then please add your name to the copyright notice in the LICENSE file.  Otherwise, you are assigning copyright of the contributed code to Mathieu Fenniak, and I will maintain its availability under the terms of the LICENSE.
+* If you wish to retain copyright on the code you contribute, but license it to the project and project users under the terms of the LICENSE, then please add your name to the copyright notice in the LICENSE file.  Otherwise, you are assigning copyright of the contributed code to Mathieu Fenniak, who will maintain its availability under the terms of the LICENSE.
 
 * You may also add yourself to the list of authors in the nuspec files if you desire.
 
