@@ -4,13 +4,9 @@ Welcome to the rethinkdb-net wiki!
 
 * [JSON.NET (Newtonsoft) serialization engine](https://github.com/mfenniak/rethinkdb-net/wiki/Newtonsoft-Serialization)
 
-# Release Process Notes
+# Developer Documentation
 
-So that I don't forget to do anything when releasing new versions of rethinkdb-net:
-
-## Developer Documentation
-
-### Tips for a Successful Pull Request
+## Tips for a Successful Pull Request
 
 * Include an update to RELEASE-NOTES.md documenting your change with a link to the pull request or issue that it resolves.  The goal here is to enable a user to go from release notes to the code changes involved, so link to whatever is most appropriate to view.
 
@@ -25,14 +21,18 @@ So that I don't forget to do anything when releasing new versions of rethinkdb-n
 * You may also add yourself to the list of authors in the nuspec files if you desire.
 
 
-### Automated Release Process
+# Release Process Notes
+
+So that I don't forget to do anything when releasing new versions of rethinkdb-net:
+
+## Automated Release Process
 
 * Run make-release.sh with new version number.
 * Update release information on GitHub w/ subset of release notes relevant to the tag (https://github.com/mfenniak/rethinkdb-net/releases)
 * Add .nupkg files to GitHub release.
 * Upload .nupkg files to https://nuget.org/packages/upload
 
-### Manual Release Process
+## Manual Release Process
 
 (in case the automated release process doesn't work, this is a list of steps that should be invoked)
 
