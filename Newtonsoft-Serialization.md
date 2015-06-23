@@ -20,8 +20,8 @@ Use the `ConfigurationAssembler` as you normally would, by getting a `IConnectio
 public class Person
 {
     [JsonProperty("id", NullValueHandling = NullValueHandling.Ignore)]
-    public Guid Id {get;set;}
-    public string Name {get;set};
+    public Guid? Id {get;set;}
+    public string Name {get;set;}
 }
 
 public static class MainClass
